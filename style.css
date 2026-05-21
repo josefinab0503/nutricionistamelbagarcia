@@ -1,4 +1,4 @@
-/* RESET BÁSICO */
+
 * {
     margin: 0;
     padding: 0;
@@ -13,7 +13,7 @@ body {
     line-height: 1.6;
 }
 
-/* NAVEGACIÓN ESTILO PREMIUM */
+/* NAVEGACIÓN */
 header {
     background-color: #ffffff;
     padding: 15px 8%;
@@ -34,7 +34,7 @@ header .logo {
 .brand-main {
     font-size: 22px;
     font-weight: 700;
-    color: #2E5A44; /* Verde Nutrición Profesional */
+    color: #2E5A44; 
     letter-spacing: -0.5px;
 }
 
@@ -59,7 +59,7 @@ header nav a:hover {
     color: #468B66;
 }
 
-/* CONTENEDOR GENERAL */
+
 .container {
     padding: 80px 8%;
     max-width: 1200px;
@@ -78,27 +78,27 @@ h2 {
     margin-bottom: 40px;
 }
 
-/* Ajustes para el nuevo logo al lado izquierdo */
+
 .logo-container {
     display: flex;
     align-items: center;
-    gap: 12px; /* Espacio entre el logo y el texto */
+    gap: 12px; 
 }
 
 .logo-icon {
     width: 38px;
     height: 38px;
-    background-color: #e8f2ed; /* Círculo de fondo suave */
+    background-color: #e8f2ed; 
     padding: 6px;
     border-radius: 50px;
     transition: transform 0.3s ease;
 }
 
 .logo-container:hover .logo-icon {
-    transform: scale(1.1); /* Efecto interactivo al pasar el mouse */
+    transform: scale(1.1); 
 }
 
-/* Si usas una imagen PNG en el futuro, este estilo la controla */
+
 .logo-img {
     height: 130px;
     width: auto;
@@ -108,7 +108,7 @@ h2 {
     display: flex;
     flex-direction: column;
 }
-/* SECCIÓN HERO (ESTILO CLEAN & SALUDABLE) */
+
 .hero {
     background: linear-gradient(135deg, rgba(240,247,244,0.95), rgba(220,237,230,0.9)), url('https://images.unsplash.com/photo-1490645935967-10de6ba17061?q=80&w=1200') no-repeat center center/cover;
     height: 75vh;
@@ -146,7 +146,7 @@ h2 {
     margin-bottom: 30px;
 }
 
-/* BOTONES */
+
 .hero-buttons {
     display: flex;
     gap: 15px;
@@ -163,7 +163,7 @@ h2 {
 }
 
 .btn-primary {
-    background-color: #25D366; /* Verde WhatsApp */
+    background-color: #25D366; 
     color: white;
     box-shadow: 0 4px 10px rgba(37,211,102,0.3);
 }
@@ -184,7 +184,7 @@ h2 {
     color: white;
 }
 
-/* SOBRE MÍ */
+
 .about-grid {
     display: grid;
     grid-template-columns: 1fr 1.2fr;
@@ -212,7 +212,7 @@ h2 {
   border-radius: 0%;
   overflow: hidden;       
   border: 4px solid #fff; 
-  box-shadow: 0 4px 10px rgba(0,0,0,0.1); /* sombra */
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1); 
 }
 
 
@@ -235,7 +235,7 @@ h2 {
     font-size: 16px;
 }
 
-/* SERVICIOS (TARJETAS MODERNAS) */
+
 .services-section {
     background-color: #f0f5f2;
     text-align: center;
@@ -262,10 +262,22 @@ h2 {
     box-shadow: 0 10px 25px rgba(46,90,68,0.1);
 }
 
+
 .service-icon {
-    font-size: 35px;
-    color: #468B66;
-    margin-bottom: 15px;
+    width: 200px;          
+    height: 200px;
+    margin: 0 auto 15px auto; 
+    border-radius: 10%;   
+    overflow: hidden;   
+    background-color: #f0f5f2; 
+}
+
+
+.service-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;     
+    object-position: center;
 }
 
 .service-card h3 {
@@ -277,6 +289,98 @@ h2 {
 .service-card p {
     font-size: 14.5px;
     color: #666;
+}
+
+/* CARRUSEL */
+.galeria-section {
+    text-align: center;
+}
+
+.carrusel-wrapper {
+    position: relative;
+    max-width: 800px; /* Ancho máximo del carrusel en la pantalla */
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+}
+
+.carrusel-container {
+    display: flex;
+    overflow-x: auto; /* Permite el deslizamiento horizontal */
+    scroll-behavior: smooth; /* Hace que el movimiento sea suave */
+    snap-type: x mandatory; /* Fuerza a que la foto se encaje perfecta en el centro */
+    scrollbar-width: none; /* Esconde la barra de scroll en Firefox */
+    border-radius: 12px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+}
+
+/* Esconde la barra de scroll en Chrome, Safari y Edge */
+.carrusel-container::-webkit-scrollbar {
+    display: none;
+}
+
+.carrusel-slide {
+    min-width: 100%; /* Cada foto toma el 100% del ancho del carrusel */
+    snap-align: start; /* Alineación del imán de scroll */
+    position: relative;
+    height: 450px; /* Alto fijo para que todas las fotos se vean del mismo tamaño */
+}
+
+.carrusel-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Evita que las fotos de los pacientes se distorsionen */
+    object-position: center;
+}
+
+/* Texto descriptivo sobre la foto */
+.slide-caption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: linear-gradient(transparent, rgba(0, 0, 0, 0.7)); /* Gradiente oscuro para que se lea el texto */
+    color: white;
+    padding: 20px;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+/* Flechas de navegación */
+.carrusel-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: rgba(46, 90, 68, 0.8); /* El color verde de tu mami con transparencia */
+    color: white;
+    text-decoration: none;
+    font-size: 24px;
+    padding: 12px 18px;
+    border-radius: 50%;
+    z-index: 10;
+    transition: background 0.3s;
+}
+
+.carrusel-arrow:hover {
+    background-color: #2E5A44;
+}
+
+.arrow-left {
+    left: -20px; /* Saca la flecha un poquito a la izquierda */
+}
+
+.arrow-right {
+    right: -25px; /* Saca la flecha un poquito a la derecha */
+}
+
+/* Responsive para celulares */
+@media (max-width: 768px) {
+    .carrusel-slide {
+        height: 300px; /* Más bajito en pantallas pequeñas */
+    }
+    .carrusel-arrow {
+        display: none; /* En celular es mejor que deslicen con el dedo directamente */
+    }
 }
 
 /* TESTIMONIOS */
@@ -326,11 +430,11 @@ h2 {
 }
 
 .reviews-link:hover {
-    color: #2E5A44;
+    color: #2e5a44;
     text-decoration: underline;
 }
 
-/* CONTACTO COMPUESTO */
+
 .contact-section {
     background-color: #2E5A44;
     color: white;
@@ -401,7 +505,7 @@ h2 {
 }
 
 .contact-action h3 {
-    font-size: 22px;
+    font-size: 20px;
     margin-bottom: 10px;
 }
 
@@ -429,7 +533,7 @@ h2 {
     transform: translateY(-2px);
 }
 
-/* FOOTER */
+
 footer {
     background-color: #1c3d2c;
     color: #a3c4b4;
