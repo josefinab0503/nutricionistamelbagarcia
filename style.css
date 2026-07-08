@@ -184,10 +184,8 @@ h2 {
     color: white;
 }
 
-
 .about-grid {
     display: grid;
-    grid-template-columns: 1fr 1.2fr;
     gap: 50px;
     align-items: center;
 }
@@ -206,21 +204,20 @@ h2 {
 
 
 .rostro-grid {
-  width: 360px;           
-  height: 360px;          
-  background-color: #f0f0f0; 
-  border-radius: 0%;
-  overflow: hidden;       
-  border: 4px solid #fff; 
-  box-shadow: 0 4px 10px rgba(0,0,0,0.1); 
+    width: 360px;
+    height: 360px;
+    background-color: #f0f0f0;
+    border-radius: 0%; /* Puedes cambiarlo a 50% para un círculo perfecto */
+    overflow: hidden;
+    /* Añadimos el borde verde fijo y un ligero padding para separarlo */
+    border: 10px solid #2E5A44; 
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
 }
-
-
 .rostro-grid img {
-  width: 100%;            
-  height: 100%;           
-  object-fit: cover;      
-  object-position: center; 
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
 }
 
 .about-text h3 {
@@ -308,7 +305,7 @@ h2 {
     display: flex;
     overflow-x: auto; /* Permite el deslizamiento horizontal */
     scroll-behavior: smooth; /* Hace que el movimiento sea suave */
-    snap-type: x mandatory; /* Fuerza a que la foto se encaje perfecta en el centro */
+    scroll-snap-type: x mandatory; /* Fuerza a que la foto se encaje perfecta en el centro */
     scrollbar-width: none; /* Esconde la barra de scroll en Firefox */
     border-radius: 12px;
     box-shadow: 0 6px 20px rgba(0,0,0,0.08);
@@ -321,7 +318,7 @@ h2 {
 
 .carrusel-slide {
     min-width: 100%; /* Cada foto toma el 100% del ancho del carrusel */
-    snap-align: start; /* Alineación del imán de scroll */
+    scroll-snap-align: start; /* Alineación del imán de scroll */
     position: relative;
     height: 450px; /* Alto fijo para que todas las fotos se vean del mismo tamaño */
 }
@@ -549,6 +546,6 @@ footer {
     .hero { height: auto; padding: 60px 5%; text-align: center; }
     .hero-content { max-width: 100%; }
     .hero-buttons { justify-content: center; }
-    .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 30px; }
+     .about-grid, .contact-grid { grid-template-columns: 1fr 1.2fr; }
     .img-placeholder { height: 250px; }
 }
