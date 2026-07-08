@@ -539,13 +539,43 @@ footer {
     font-size: 13px;
 }
 
-/* RESPONSIVE */
+/* RESPONSIVE - Ajuste final */
 @media (max-width: 768px) {
     header { padding: 15px 5%; flex-direction: column; gap: 10px; }
     header nav a { margin: 0 10px; font-size: 14px; }
+    
     .hero { height: auto; padding: 60px 5%; text-align: center; }
     .hero-content { max-width: 100%; }
     .hero-buttons { justify-content: center; }
-     .about-grid, .contact-grid { grid-template-columns: 1fr 1.2fr; }
-    .img-placeholder { height: 250px; }
+
+    /* ESTO ES LO QUE ARREGLA TU PROBLEMA */
+    .about-grid { 
+        grid-template-columns: 1fr; /* Una sola columna para que el texto baje */
+        gap: 20px; 
+        padding: 20px;
+    }
+    
+    .rostro-grid {
+        width: 100%; /* Ajusta el ancho al 100% del contenedor */
+        height: auto; /* Mantiene la proporción */
+        max-width: 360px; /* Para que no se vea gigante */
+        margin: 0 auto; /* Centra la imagen */
+    }
+
+    .about-text { 
+        padding: 0 15px; 
+        width: 100%; 
+        text-align: center; /* Opcional: queda mejor centrado en móvil */
+    }
+
+    .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        padding: 20px;
+    }
+    .contact-action {
+        width: 100%;
+        margin-top: 20px;
+        padding: 25px;
+    }
 }
